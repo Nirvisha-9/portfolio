@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirvisha Sriram portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a software engineer who builds and evaluates LLM systems. Visitors scroll through experience, projects, hackathon awards, research, education and contact details. Deep navy page with sky blue and pink accents, a floating 3D stack of layers in the hero and gentle 3D tilt on cards while scrolling. Also known as a developer portfolio, personal site or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident personal site, readable in 30 seconds by a hiring manager
+   IDEA an exploded technical drawing of an AI system: data, model, agent, evaluation as stacked plates
+   PICTURE a floating 3D stack of four glass plates that separates as you scroll
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff, white ink, signal pink #ff5c8a for awards and calls to action
+   TYPE Hanken Grotesk 300 very large for display, Hanken Grotesk 400/500 for text
+   LAYOUT laptop: name across the top-left, plates right; sections as full-width strips. Phone: name, plates, then stacked cards */
+:root{color-scheme:dark;--bg:#0a2540;--deep:#061a2e;--panel:#0f2f50;--line:rgba(143,211,255,.18);--ink:#ffffff;--muted:#b8cbe0;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;scrollbar-color:var(--sky) var(--deep);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--deep)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--sky),var(--pink));border-radius:10px;border:2px solid var(--deep)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h2{font-weight:300;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 28px;text-wrap:balance}
+h3{font-size:20px;font-weight:500;margin:0;line-height:1.25}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--muted)}
+.tilt{transform-origin:50% 50%;will-change:transform}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tilt{transform:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--sky),var(--pink));z-index:20}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap}
+nav .me{font-weight:500;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;color:var(--muted)}
+nav .links a:hover,nav .links a:focus-visible{color:var(--sky)}
+@media(max-width:600px){nav .links{gap:12px;font-size:14px}}
+</style>
+<div id="bar"></div>
+<nav><div class="wrap">
+  <a class="me" href="#top">Nirvisha Sriram</a>
+  <div class="links"><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(40px,6vw,88px)}
+.hero h1{font-weight:300;font-size:clamp(52px,8.4vw,112px);line-height:.98;letter-spacing:-.035em;margin:0 0 22px}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .role{font-size:clamp(19px,2vw,23px);font-weight:400;margin:0 0 14px;max-width:30ch}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;font-size:15px;color:var(--muted)}
+.hero .facts b{color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;border:1px solid var(--line);transition:transform .2s,background .2s}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#1a0610}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none;border-color:var(--sky)}
+.stage{height:clamp(340px,44vw,520px);perspective:1400px;display:grid;place-items:center}
+.rig{position:relative;width:min(78%,340px);aspect-ratio:1/1;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.plate{position:absolute;inset:0;border-radius:18px;transform-style:preserve-3d;border:1px solid rgba(143,211,255,.55);background:linear-gradient(135deg,rgba(143,211,255,.22),rgba(15,47,80,.55));box-shadow:0 0 0 1px rgba(255,255,255,.04) inset;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s linear}
+.plate.top{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,92,138,.32),rgba(15,47,80,.6))}
+.plate b{font-size:16px;font-weight:500;letter-spacing:.01em}
+.plate .rows{display:grid;gap:7px}
+.plate .rows i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.28)}
+.plate .rows i:nth-child(2){width:72%}.plate .rows i:nth-child(3){width:48%;background:var(--sky)}
+.plate.top .rows i:nth-child(3){background:var(--pink)}
+.shadow{position:absolute;inset:8%;border-radius:30px;background:rgba(0,0,0,.45);filter:blur(22px);transform:translateZ(-60px)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.stage{height:320px;order:0}}
+</style>
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>Nirvisha <span>Sriram</span></h1>
+    <p class="role">Software engineer building and evaluating LLM systems, from voice agents to benchmarks.</p>
+    <div class="facts"><span><b>M.S. Computer Science</b>, Santa Clara University</span><span><b>3+ years</b> in industry</span><span>Santa Clara, CA</span></div>
+    <div class="btns">
+      <a class="btn main" href="#contact">Get in touch</a>
+      <a class="btn" href="https://github.com/Nirvisha-9" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="#projects">See projects</a>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="rig" id="rig">
+      <div class="shadow"></div>
+      <div class="plate" data-z="0"><b>Data</b><div class="rows"><i></i><i></i><i></i></div></div>
+      <div class="plate" data-z="1"><b>Model</b><div class="rows"><i></i><i></i><i></i></div></div>
+      <div class="plate" data-z="2"><b>Agent</b><div class="rows"><i></i><i></i><i></i></div></div>
+      <div class="plate top" data-z="3"><b>Evaluation</b><div class="rows"><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.wins{background:var(--deep);border-block:1px solid var(--line);padding:26px max(5vw,16px)}
+.wins .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:18px 28px}
+.win strong{display:block;color:var(--pink);font-size:22px;font-weight:500;line-height:1.2}
+.win span{font-size:15px;color:var(--muted)}
+</style>
+<section class="wins" aria-label="Hackathon awards"><div class="wrap">
+  <div class="win"><strong>Winner</strong><span>Seedance Hackathon, with Lore</span></div>
+  <div class="win"><strong>People's Choice</strong><span>AI Commerce Gallery, with Spoiler Alert</span></div>
+  <div class="win"><strong>Top 6, SF regional</strong><span>Eazo AI Global Hackathon, with Nara</span></div>
+  <div class="win"><strong>Finalist</strong><span>AWS × INRIX Hackathon, with PRISM</span></div>
+</div></section>
+
+<style>
+.jobs{display:grid;gap:16px}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:26px 28px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.job .when{color:var(--sky);font-size:15px;font-weight:500}
+.job .org{color:var(--muted);font-size:15px;margin-top:4px}
+.job ul{margin:10px 0 0;padding-left:1.1em;color:var(--muted);display:grid;gap:6px}
+.job li::marker{color:var(--sky)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sky);white-space:nowrap}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr);padding:22px}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <article class="job tilt"><div><div class="when">Now</div><div class="org">Frugal Innovation Hub, SCU</div></div><div><h3>Software Engineer</h3><ul>
+      <li>Building a React Native and Firebase recycling management app for waste collectors at an NGO in Montevideo, Uruguay.</li>
+      <li>Built a hands-free voice agent in Spanish and English: live speech-to-text with Deepgram when online, and on-device Vosk models when offline, so collectors can log pickups without signal.</li>
+      <li>Added an LLM fallback through a Firebase Cloud Function that turns unclear speech into a valid command, with API keys kept off the device.</li>
+    </ul><div class="tags"><span>React Native</span><span>Expo</span><span>Firebase</span><span>Deepgram</span><span>Vosk</span><span>LLMs</span></div></div></article>
+    <article class="job tilt"><div><div class="when">Apr 2026 – now</div><div class="org">Accessibility Engineering, SCU</div></div><div><h3>Software Engineer</h3><ul>
+      <li>Remediated 150+ university PDFs, slide decks and web pages to WCAG 2.1 AA and PDF/UA standards.</li>
+      <li>Batch-scripted an ML auto-tagging workflow and validated the generated tags for headings, tables and reading order, so documents work with screen readers.</li>
+    </ul><div class="tags"><span>WCAG 2.1</span><span>PDF/UA</span><span>CommonLook</span><span>Automation</span></div></div></article>
+    <article class="job tilt"><div><div class="when">May – Aug 2026</div><div class="org">AIM Lab, SCU</div></div><div><h3>Research Assistant</h3><ul>
+      <li>Worked on a benchmark that measures sycophancy and hallucination in LLMs across multi-turn conversations.</li>
+      <li>Designed and built the module that decides when a model conversation should end, using a stop signal, a turn limit and repetition detection with sentence embeddings.</li>
+    </ul><div class="tags"><span>LLM evaluation</span><span>Sentence embeddings</span><span>Python</span></div></div></article>
+    <article class="job tilt"><div><div class="when">Feb 2023 – Oct 2024</div><div class="org">U.S. Bank via Cognizant · Hyderabad, India</div></div><div><h3>Software Engineer, Data Engineering</h3><ul>
+      <li>Cut manual reporting effort by about 25% by building Python, SQL and Alteryx ETL pipelines that ingest and validate large-scale financial data.</li>
+      <li>Added data drift detection to the pipelines so upstream data-quality problems were caught before they reached reports.</li>
+      <li>Cut analytical turnaround by about 50% with Tableau dashboards that run statistical analysis on key financial metrics.</li>
+    </ul><div class="tags"><span>Python</span><span>SQL</span><span>Alteryx</span><span>ETL</span><span>Tableau</span></div></div></article>
+    <article class="job tilt"><div><div class="when">Sep 2021 – Jan 2023</div><div class="org">Mylan Pharmaceuticals via Cognizant · Hyderabad, India</div></div><div><h3>Systems Engineer</h3><ul>
+      <li>Cut server downtime by about 25% for 100+ users by administering and monitoring production Tableau and Alteryx servers.</li>
+      <li>Saved analysts about 20 hours a week by automating recurring BI workflows.</li>
+      <li>Managed server permissions, configuration and job-failure tracking.</li>
+    </ul><div class="tags"><span>Tableau Server</span><span>Alteryx Server</span><span>Monitoring</span><span>Automation</span></div></div></article>
+  </div>
+</div></section>
+
+<style>
+#projects{background:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{position:relative;padding:26px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--deep));display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.card:hover{border-color:var(--sky)}
+.card .kind{font-size:14px;color:var(--sky)}
+.card .award{align-self:flex-start;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--pink);color:#1a0610}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.card .tags{margin-top:auto;padding-top:6px}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.card .links a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);transition:border-color .2s,background .2s}
+.card .links a.live{background:var(--sky);border-color:var(--sky);color:#06213a}
+.card .links a:hover,.card .links a:focus-visible{border-color:var(--pink);outline:none}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid" id="pgrid"></div>
+</div></section>
+
+<style>
+.research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:start}
+.topics{display:grid;gap:12px}
+.topic{display:flex;gap:16px;align-items:center;padding:18px 22px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:18px}
+.topic::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;background:var(--sky);transform:rotate(45deg)}
+.topic:nth-child(2n)::before{background:var(--pink)}
+@media(max-width:760px){.research{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research"><div class="wrap research">
+  <div><h2>Research interests</h2><p class="muted">How we measure whether language models are honest, consistent and useful, and how to build systems that catch it when they're not.</p></div>
+  <div class="topics">
+    <div class="topic tilt">LLM evaluation and benchmarking</div>
+    <div class="topic tilt">Sycophancy and hallucination</div>
+    <div class="topic tilt">Multi-turn conversational AI</div>
+    <div class="topic tilt">Multilingual NLP</div>
+    <div class="topic tilt">Accessible and human-centered AI</div>
+  </div>
+</div></section>
+
+<style>
+#education{background:var(--deep)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-bottom:48px}
+.school{padding:26px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.school .yr{color:var(--sky);font-size:15px;font-weight:500}
+.school p{margin:6px 0 0;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 32px}
+.skills h3{font-size:16px;color:var(--sky);margin-bottom:10px}
+.skills p{margin:0;color:var(--muted);font-size:16px}
+</style>
+<section class="band" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div class="school tilt"><div class="yr">Expected June 2027</div><h3>M.S. Computer Science</h3><p>Santa Clara University · GPA 3.8/4.0</p><p>Pattern recognition and data mining, high-performance computer architecture, database systems, data visualization, technology entrepreneurship</p></div>
+    <div class="school tilt"><div class="yr">2021</div><h3>B.E. Computer Science</h3><p>MVSR Engineering College, India</p></div>
+  </div>
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>AI and LLMs</h3><p>LLM evaluation, multi-agent systems, RAG, prompt design, fine-tuning (LoRA), Claude, Gemini, Groq, Hugging Face, LangChain</p></div>
+    <div><h3>Voice and vision</h3><p>Deepgram, Vosk, speech-to-text pipelines, OpenCV</p></div>
+    <div><h3>Software</h3><p>Python, JavaScript, TypeScript, React, React Native, Next.js, Node.js, Firebase</p></div>
+    <div><h3>Data</h3><p>SQL, MySQL, PostgreSQL, ETL pipelines, Alteryx, Tableau, D3.js, pandas, scikit-learn</p></div>
+    <div><h3>Cloud and tools</h3><p>AWS, Git, Netlify, Vercel, Android tooling</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{text-align:left;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(40px,6vw,76px);margin-bottom:14px}
+.contact .email{font-size:clamp(20px,2.4vw,28px);color:var(--sky);overflow-wrap:anywhere}
+.contact .btns{justify-content:flex-end}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}.contact .btns{justify-content:flex-start}}
+</style>
+<section class="band" id="contact"><div class="wrap contact">
+  <div><h2>Let's build something.</h2><p class="muted">Open to new grad roles in software engineering, applied AI and LLM evaluation.</p><div class="email">nsriram@scu.edu</div></div>
+  <div class="btns"><a class="btn main" href="mailto:nsriram@scu.edu">Email me</a><a class="btn" href="https://github.com/Nirvisha-9" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+<footer><div class="wrap">Nirvisha Sriram · Santa Clara, California</div></footer>
+
+<script>
+{
+const projects=[
+ {n:"Spoiler Alert",k:"AI Commerce Gallery",a:"People's Choice",d:"Multi-agent system that turns a restaurant's expiring stock into tomorrow's special. Agents find what expires, pitch dishes and check each one's food-cost margin; the chef approves one by voice or phone, and it becomes a menu card with a photo, price and QR code.",t:["Multi-agent","Voice AI","Image generation"],live:"https://spoileralert-0tu3.onrender.com/",code:"https://github.com/Nirvisha-9/SpoilerAlert"},
+ {n:"Lore",k:"Seedance Hackathon",a:"Winner",d:"Agentic text-to-video pipeline: Claude writes and directs the story, and Seedance 2.0 renders the scenes.",t:["Claude","Seedance","Agents"],live:"https://lore.butterbase.dev/"},
+ {n:"Nara",k:"Eazo AI Global Hackathon",a:"Top 6 SF",d:"An AI companion for parents of children with developmental differences.",t:["Next.js","PostgreSQL","AWS Bedrock"],live:"https://nara-039e736d.eazo.dev/dashboard",code:"https://github.com/Nirvisha-9/Nara"},
+ {n:"PRISM",k:"AWS × INRIX Hackathon",a:"Finalist",d:"AI navigation for people who are blind or have low vision: computer vision detects obstacles in real time and turns them into directions, including routes to the nearest hospital.",t:["Python","OpenCV","Computer vision"],code:"https://github.com/Nirvisha-9/PRISM"},
+ {n:"Field voice agent",k:"Frugal Innovation Hub",d:"Hands-free voice agent for recycling collectors in Montevideo. It works in Spanish and English, online with Deepgram and offline with on-device Vosk, with an LLM fallback for unclear speech.",t:["React Native","Deepgram","Vosk","Firebase"],code:"https://github.com/Nirvisha-9/MonteVideo-Voice_Agent"},
+ {n:"CLI coding assistant",k:"Developer tool",d:"Command-line agent that writes, runs and fixes code from plain English in 8 languages. It reads its own errors and repairs the code, remembers context in chat mode and saves files where you say.",t:["Python","Groq","Agents"],code:"https://github.com/Nirvisha-9/cli-coding-assistant"},
+ {n:"InnerWorld",k:"Legion Health × Atlas Hackathon",d:"An emotional wellness tool that helps children name and talk about their feelings.",t:["AI","Wellbeing"],live:"https://innerworld-system-prompt.vercel.app/dashboard/415975b1-7b17-4c82-b2ff-4f1ef5a3691a"},
+ {n:"ChargeGap",k:"Data visualization",d:"Interactive team analysis of EV charging equity: where chargers are and which communities are left out.",t:["D3.js","Netlify"],live:"https://heroic-brioche-f78ab1.netlify.app/"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('pgrid').innerHTML=projects.map(p=>`<article class="card tilt">${p.a?`<span class="award">${esc(p.a)}</span>`:''}<div class="kind">${esc(p.k)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="tags">${p.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${(p.live||p.code)?`<div class="links">${p.live?`<a class="live" href="${esc(p.live)}" target="_blank" rel="noopener">Live demo</a>`:''}${p.code?`<a href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>`:''}</div>`:''}</article>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.getElementById('bar');
+const plates=[...document.querySelectorAll('.plate')];
+const tilts=[...document.querySelectorAll('.tilt')];
+let ticking=false;
+const update=()=>{
+  ticking=false;
+  const h=document.documentElement;
+  const max=h.scrollHeight-innerHeight;
+  const p=max>0?scrollY/max:0;
+  bar.style.transform=`scaleX(${p})`;
+  if(reduce)return;
+  const s=Math.min(scrollY/innerHeight,1);
+  plates.forEach(el=>{const z=+el.dataset.z;el.style.transform=`translateZ(${z*(34+s*46)}px)`});
+  const rig=document.getElementById('rig');
+  rig.style.transform=`rotateX(${58-s*10}deg) rotateZ(${-38+s*24}deg)`;
+  const vh=innerHeight;
+  tilts.forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.bottom<-50||r.top>vh+50)return;
+    const c=((r.top+r.height/2)-vh/2)/vh;
+    const k=Math.max(-1,Math.min(1,c));
+    el.style.transform=`perspective(1100px) rotateX(${k*-9}deg) translateZ(${-Math.abs(k)*40}px)`;
+  });
+};
+const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+update();
+}
+</script>
+</body>
+</html>
